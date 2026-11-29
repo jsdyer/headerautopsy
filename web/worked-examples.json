@@ -1,0 +1,87 @@
+[
+  {
+    "slug": "http-response-headers",
+    "title": "HTTP response headers explained with a captured example",
+    "description": "Read a dated HTTP 200 response, its Content-Type and cache instructions, then replace the headers with your own.",
+    "intro": "Read the response status first, then look at what each field says about the returned page. The editable input below contains the same public capture.",
+    "evidence": "Selected public GET response fields captured on 19 November 2026 at 05:35:34 UTC. This is a historical example, not a current website check.",
+    "anchor": "input",
+    "steps": [
+      "Replace the example with one response block, including the HTTP status line.",
+      "Choose Analyze headers and read the interpreted fields.",
+      "Use Compare two responses to inspect a second capture."
+    ],
+    "notes": [
+      "A field absent from this selected capture was not observed here. That does not establish that the site never sends it.",
+      "Header interpretation does not replay the request or verify the returned body."
+    ],
+    "sources": [
+      {
+        "title": "HTTP status and field semantics (RFC 9110)",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+      },
+      {
+        "title": "Original public page",
+        "url": "https://coolcode.ca/marketshadows/"
+      }
+    ],
+    "related": [
+      {
+        "title": "Read Content-Type values with MIME Cabinet",
+        "url": "https://coolcode.ca/mimecabinet/"
+      },
+      {
+        "title": "Inspect browser requests with Tracker X-Ray",
+        "url": "https://coolcode.ca/trackerxray/"
+      },
+      {
+        "title": "How to read a worked tool example",
+        "url": "https://coolcode.ca/field-notes/reading-worked-tool-examples/"
+      }
+    ],
+    "kind": "single",
+    "root_help": "A dated public HTTP response is filled in and analyzed for you. Replace it with your own headers, open a HAR, or choose Clear to start empty."
+  },
+  {
+    "slug": "http-redirect-comparison",
+    "title": "Compare HTTP 301 redirect and 200 response headers",
+    "description": "See how a captured redirect differs from its destination response, with an editable side-by-side header comparison.",
+    "intro": "These two captures show the redirect from /marketshadows to /marketshadows/ and the response at the destination. The table compares interpreted fields from those separate requests.",
+    "evidence": "Both requests were captured on 19 November 2026 at 05:35:34 UTC. Their status and headers may differ on a later request.",
+    "anchor": "input",
+    "steps": [
+      "Read the baseline redirect and candidate page response already filled in below.",
+      "Choose Compare headers after replacing either input.",
+      "Use the Difference filter to include matching readings."
+    ],
+    "notes": [
+      "The redirect and destination are different responses. A cache instruction on one does not establish the other response’s cache policy.",
+      "Matching interpretations can conceal differences in values intentionally omitted from the report."
+    ],
+    "sources": [
+      {
+        "title": "HTTP status and field semantics (RFC 9110)",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+      },
+      {
+        "title": "Original public page",
+        "url": "https://coolcode.ca/marketshadows/"
+      }
+    ],
+    "related": [
+      {
+        "title": "Read Content-Type values with MIME Cabinet",
+        "url": "https://coolcode.ca/mimecabinet/"
+      },
+      {
+        "title": "Inspect browser requests with Tracker X-Ray",
+        "url": "https://coolcode.ca/trackerxray/"
+      },
+      {
+        "title": "How to read a worked tool example",
+        "url": "https://coolcode.ca/field-notes/reading-worked-tool-examples/"
+      }
+    ],
+    "kind": "comparison"
+  }
+]

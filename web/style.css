@@ -112,3 +112,8 @@ ol.path { list-style: none; counter-reset: hops; padding: 0; }
 .status-reference h3 { margin-top:0; }
 .status-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
 @media(max-width:680px) { .status-comparison { grid-template-columns:1fr; } }
+
+/* Worked examples remain readable before JavaScript runs. */
+.example-guide{box-sizing:border-box;max-width:1100px;margin:1.5rem auto;padding:1.4rem;border:1px solid #80929b70;border-radius:14px;overflow-wrap:anywhere}
+.example-guide h2{font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.2;margin:0 0 .7rem;letter-spacing:normal}.example-guide h3{font-size:1.05rem;margin:1.2rem 0 .5rem}.example-guide p,.example-guide li{line-height:1.6}.example-links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;padding-left:1.2rem}.example-kicker{font-size:.8rem;letter-spacing:.05em}.example-table{overflow:auto;max-width:100%;margin:1rem 0}.example-table table{width:100%;border-collapse:collapse}.example-table th,.example-table td{padding:.65rem;text-align:left;border-bottom:1px solid #80929b70;vertical-align:top;max-width:42rem;overflow-wrap:anywhere}.example-preview{font-weight:600}.example-route .hero h1{font-size:clamp(2rem,5vw,4rem);line-height:1.1;max-width:20ch;letter-spacing:-.025em}.quick-start{margin-top:0}.example-action{font-weight:700}
+@media(max-width:600px){.example-guide{margin:1rem .3rem;padding:1rem}.example-links{display:block}.example-links li{margin:.4rem 0}.example-table table{font-size:.85rem}}

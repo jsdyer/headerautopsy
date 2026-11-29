@@ -210,3 +210,14 @@ $('compare-prev').addEventListener('click', () => { comparisonPage--; comparison
 $('compare-next').addEventListener('click', () => { comparisonPage++; comparisonRows(); });
 wireDrop($('input'), $('file'), read);
 installTheme();
+
+for (const id of ['paste','candidate']) $(id).addEventListener('input',()=>{
+  generation++; report=comparison=null;
+  $('report').hidden=$('comparison').hidden=true;
+  announce('Headers changed. Analyze again to update the result.');
+});
+if ($('paste').value && $('paste').value===$('paste').defaultValue && $('candidate').value===$('candidate').defaultValue) {
+  setMode(document.body.dataset.exampleKind==='comparison');
+  analyse();
+  announce('Dated public example analyzed. Replace the headers or choose Clear to use your own capture.');
+}

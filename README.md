@@ -22,7 +22,7 @@ Deploy `dist/` as a static Pages artifact. No package installation or upstream b
 
 
 <!-- coolcode:guide -->
-Paste headers or open a HAR locally, then inspect its HTTP status context and security-header checklist. Status notes distinguish cache validation, authentication, rate limits and gateway failures, with direct specification links. A code alone does not establish why a request failed. Use Gov Grade for dated MDN provider grades and TLS evidence.
+Start with the dated HTTP response already filled in and analyzed. The worked pages explain the captured response and its 301-to-200 redirect comparison. Replace the headers, open a HAR or choose Clear to use your own capture. Paste headers or open a HAR locally, then inspect its HTTP status context and security-header checklist. Status notes distinguish cache validation, authentication, rate limits and gateway failures, with direct specification links. A code alone does not establish why a request failed. Use Gov Grade for dated MDN provider grades and TLS evidence.
 <!-- /coolcode:guide -->
 
 The built-in captures preserve selected public response fields from ordinary GET requests to [the redirect](https://coolcode.ca/marketshadows) and [the page](https://coolcode.ca/marketshadows/) at 05:35 UTC on 19 November 2026. Headers may differ on another request. The selected fields cover content, dates, cache instructions, location and CORS. Request identifiers and proxy metadata were omitted.
@@ -41,3 +41,15 @@ A pasted status line or HAR response code now opens a contextual reference besid
 Add or revise a code in `web/status-reference.mjs` using its numeric code, title, interpretation and official specification URL or RFC 9110 section. Unknown codes remain usable without a new entry. Keep links to IANA or the relevant published RFC, and add a model assertion for any changed meaning. Run `node --test tests/*.test.mjs` and `python3 scripts/build.py`, then push to `main` to publish through the existing Pages workflow. These authored references have no scheduled network refresh.
 
 Sources: [IANA status registry](https://www.iana.org/assignments/http-status-codes/), [HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-15), [Additional HTTP Status Codes](https://www.rfc-editor.org/rfc/rfc6585.html). Reviewed 23 November 2026.
+
+
+## Worked examples and first visit
+
+Start with the dated HTTP response already filled in and analyzed. The worked pages explain the captured response and its 301-to-200 redirect comparison. Replace the headers, open a HAR or choose Clear to use your own capture. Examples are identified as captured, illustrative, reference-based or modelled. User input is never published as an example.
+
+- [HTTP response headers explained with a captured example](https://coolcode.ca/headerautopsy/http-response-headers/)
+- [Compare HTTP 301 redirect and 200 response headers](https://coolcode.ca/headerautopsy/http-redirect-comparison/)
+
+The offline build uses Node.js to run the same model as the browser and Python to publish its result table alongside the prefilled workbench. The answer, inputs, source details, canonical URL and links are present in the initial HTML. Each build generates a sitemap from those pages. It does not assign a new source date to an unchanged capture or illustration.
+
+Edit `web/worked-examples.json` to change the explanations and sources or add another supported example. Keep its slug stable. The corresponding calculation and input fields are prepared in `scripts/example_data.mjs`; add a new example kind there when needed. Run the documented model tests, `python3 -m unittest discover -s tests -v`, and `python3 scripts/build.py`, then push to publish. Register a newly published route in the hub’s `use_cases` so it enters the main sitemap and relevant topic guides.

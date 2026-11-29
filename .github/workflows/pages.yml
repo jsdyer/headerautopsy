@@ -21,6 +21,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
       - name: Build the static application
         run: |
           if test -f requirements.txt; then
@@ -37,6 +40,12 @@ jobs:
           if (( ${#tests[@]} )); then
             node --test "${tests[@]}"
           fi
+          python3 -m unittest discover -s tests -v
+      - name: Check first visit and worked examples in a browser
+        run: |
+          python3 -m pip install -r tests/browser-requirements.txt
+          python3 -m playwright install --with-deps chromium
+          python3 tests/browser_smoke.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
